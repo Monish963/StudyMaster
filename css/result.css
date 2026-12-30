@@ -1,0 +1,53 @@
+.result-container{
+
+text-align:center;
+
+padding:50px;
+
+}
+
+
+
+.result-card{
+
+background:white;
+
+max-width:400px;
+
+margin:auto;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+}
+
+
+
+.result-card p{
+
+font-size:18px;
+
+margin:15px;
+
+}
+
+
+
+.result-card span{
+
+font-weight:bold;
+
+color:#2563eb;
+
+}
+
+
+
+.result-card button{
+
+margin-top:20px;
+
+}
