@@ -1,47 +1,19 @@
-const questions = [
+import { db } from "./firebase.js";
 
-{
-question:"भारत का प्रथम राष्ट्रपति कौन था?",
-
-options:[
-"महात्मा गांधी",
-"जवाहरलाल नेहरू",
-"डॉ. राजेंद्र प्रसाद",
-"सरदार पटेल"
-],
-
-answer:2,
-
-explanation:"डॉ. राजेंद्र प्रसाद भारत के प्रथम राष्ट्रपति थे।"
-
-},
+import {
+collection,
+getDocs
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 
-{
-question:"भारत की राजधानी क्या है?",
 
-options:[
-"मुंबई",
-"नई दिल्ली",
-"कोलकाता",
-"चेन्नई"
-],
-
-answer:1,
-
-explanation:"भारत की राजधानी नई दिल्ली है।"
-
-}
-
-];
-
-
+let questions = [];
 
 let currentQuestion = 0;
 
 
 
-const question = document.getElementById("question");
+const questionBox = document.getElementById("question");
 
 const options = document.querySelectorAll(".option");
 
@@ -51,66 +23,82 @@ const next = document.getElementById("next");
 
 
 
-function loadQuestion(){
+// Load Questions From Firebase
+
+async function loadQuestions(){
+
+
+const querySnapshot = await getDocs(collection(db,"questions"));
+
+
+querySnapshot.forEach((doc)=>{
+
+questions.push(doc.data());
+
+});
+
+
+showQuestion();
+
+}
+
+
+
+
+function showQuestion(){
 
 
 let q = questions[currentQuestion];
 
 
-question.innerHTML = q.question;
+questionBox.innerHTML = q.question;
+
+
+options[0].innerHTML = q.optionA;
+options[1].innerHTML = q.optionB;
+options[2].innerHTML = q.optionC;
+options[3].innerHTML = q.optionD;
+
 
 
 options.forEach((btn,index)=>{
 
 
-btn.innerHTML = q.options[index];
-
-btn.classList.remove("correct","wrong");
+btn.onclick = ()=>{
 
 
-btn.onclick = ()=>checkAnswer(index);
+if(index == getAnswer(q.answer)){
+
+result.innerHTML="✅ Correct Answer";
+
+}
+else{
+
+result.innerHTML="❌ Wrong Answer";
+
+}
+
+
+};
 
 
 });
 
 
-result.innerHTML="";
-
-
 }
 
 
 
-function checkAnswer(selected){
 
+function getAnswer(answer){
 
-let q = questions[currentQuestion];
-
-
-if(selected === q.answer){
-
-
-options[selected].classList.add("correct");
-
-result.innerHTML="✅ Correct Answer";
-
+if(answer=="optionA") return 0;
+if(answer=="optionB") return 1;
+if(answer=="optionC") return 2;
+if(answer=="optionD") return 3;
 
 }
 
-else{
-
-
-options[selected].classList.add("wrong");
-
-options[q.answer].classList.add("correct");
-
-result.innerHTML="❌ Wrong Answer<br>"+q.explanation;
-
-
-}
-
-
-}
 
 
 
@@ -122,17 +110,13 @@ currentQuestion++;
 
 if(currentQuestion < questions.length){
 
-loadQuestion();
+showQuestion();
 
 }
 
 else{
 
-question.innerHTML="Test Complete 🎉";
-
-options.forEach(btn=>btn.style.display="none");
-
-next.style.display="none";
+questionBox.innerHTML="🎉 Test Complete";
 
 }
 
@@ -141,4 +125,4 @@ next.style.display="none";
 
 
 
-loadQuestion();
+loadQuestions();
