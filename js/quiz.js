@@ -67,7 +67,7 @@ options.forEach((btn,index)=>{
 btn.onclick = ()=>{
 
 
-if(index == getAnswer(q.answer)){
+if(index == getAnswer(q.answer.trim())){
 
 result.innerHTML="✅ Correct Answer";
 
