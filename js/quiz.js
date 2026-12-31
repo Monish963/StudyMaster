@@ -10,8 +10,8 @@ getDocs
 let questions = [];
 
 let currentQuestion = 0;
-
-
+let score = 0;
+let answered = false;
 
 const questionBox = document.getElementById("question");
 
@@ -47,7 +47,8 @@ showQuestion();
 
 function showQuestion(){
 
-
+answered = false;
+  
 let q = questions[currentQuestion];
 
 
@@ -66,9 +67,12 @@ options.forEach((btn,index)=>{
 
 btn.onclick = ()=>{
 
+if(answered) return;
 
+answered = true;
+  
 if(index == getAnswer(q.answer.trim())){
-
+score++;
 result.innerHTML="✅ Correct Answer";
 
 }
@@ -116,7 +120,11 @@ showQuestion();
 
 else{
 
-questionBox.innerHTML="🎉 Test Complete";
+questionBox.innerHTML =
+"🎉 Test Complete <br> Your Score: "
++ score + "/" + questions.length;
+
+document.querySelector(".options").style.display="none";
 
 }
 
