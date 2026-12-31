@@ -48,7 +48,7 @@ showQuestion();
 function showQuestion(){
 
 answered = false;
-  
+ result.innerHTML = ""; 
 let q = questions[currentQuestion];
 
 
